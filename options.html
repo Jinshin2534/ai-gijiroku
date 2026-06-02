@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title data-i18n="optionsHeading">AI議事録 - 設定</title>
+  <link rel="stylesheet" href="popup.css" />
+  <style>
+    body { width: 540px; padding: 20px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+    label { font-size: 12px; font-weight: 600; }
+    .desc { font-size: 11px; color: var(--muted); }
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: white;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > input { flex: 1; }
+    .ok { color: #15803d; font-size: 12px; }
+    .ng { color: var(--danger); font-size: 12px; }
+    .model-list { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1 data-i18n="optionsHeading">AI議事録 - 設定</h1>
+
+  <div class="field">
+    <label for="endpoint" data-i18n="labelEndpoint">Ollama エンドポイント</label>
+    <div class="row">
+      <input type="text" id="endpoint" data-i18n-placeholder="placeholderEndpoint" placeholder="http://localhost:11434" />
+      <button id="btn-check" class="ghost" data-i18n="btnCheck">接続確認</button>
+    </div>
+    <div class="desc" data-i18n-html="descEndpoint"><code>ollama serve</code> が起動しているURL。通常はデフォルトのままでOK。</div>
+    <div id="check-result"></div>
+  </div>
+
+  <div class="field">
+    <label for="model" data-i18n="labelModel">モデル名</label>
+    <input type="text" id="model" data-i18n-placeholder="placeholderModel" placeholder="llama3.1" />
+    <div class="desc" data-i18n-html="descModel">例: <code>llama3.1</code>, <code>qwen2.5:14b</code> など。</div>
+    <div id="model-list" class="model-list"></div>
+  </div>
+
+  <div class="field">
+    <label for="temperature" data-i18n="labelTemperature">Temperature</label>
+    <input type="number" id="temperature" step="0.1" min="0" max="2" />
+    <div class="desc" data-i18n="descTemperature">低いほど安定(事実厳守)。議事録は 0.2 前後を推奨。</div>
+  </div>
+
+  <div class="field">
+    <label for="numCtx" data-i18n="labelNumCtx">コンテキスト長 (num_ctx)</label>
+    <input type="number" id="numCtx" step="512" min="2048" />
+    <div class="desc" data-i18n="descNumCtx">長時間会議では大きく(例: 16384, 32768)。</div>
+  </div>
+
+  <div class="field">
+    <label for="systemPrompt" data-i18n="labelSystemPrompt">システムプロンプト (空欄でデフォルト)</label>
+    <textarea id="systemPrompt" data-i18n-placeholder="placeholderSystemPrompt" placeholder="あなたは優秀な議事録作成アシスタントです..."></textarea>
+    <div class="desc" data-i18n="descSystemPrompt">議事録のトーンや観点をカスタマイズしたい場合に上書き。</div>
+  </div>
+
+  <div class="row">
+    <button id="btn-save" class="primary" data-i18n="btnSave">保存</button>
+    <button id="btn-reset" class="ghost" data-i18n="btnReset">既定値に戻す</button>
+    <span id="save-status"></span>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

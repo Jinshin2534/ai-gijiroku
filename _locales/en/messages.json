@@ -1,0 +1,96 @@
+{
+  "appName": { "message": "AI Meeting Minutes for Google Meet" },
+  "appDesc": { "message": "Capture Google Meet captions and auto-generate meeting minutes with a local LLM (Ollama)." },
+  "actionTitle": { "message": "AI Meeting Minutes" },
+
+  "popupTitle": { "message": "AI Minutes" },
+  "optionsButtonTitle": { "message": "Settings" },
+  "statusDetecting": { "message": "Detecting Meet..." },
+  "statusIdle": { "message": "Not started" },
+  "btnStart": { "message": "Start" },
+  "btnStop": { "message": "Stop & Generate" },
+  "hintCaptions": { "message": "💡 Turn on Meet's captions (CC), then press Start." },
+  "resultHeading": { "message": "Minutes" },
+  "btnCopy": { "message": "Copy" },
+  "btnCopied": { "message": "✓ Copied" },
+  "btnDownload": { "message": "Save .md" },
+  "btnRaw": { "message": "Raw log" },
+  "btnRawTitle": { "message": "Raw caption log" },
+
+  "noMeetTab": { "message": "⚠️ No Google Meet tab found" },
+  "meetDetected": {
+    "message": "✓ Meet detected: $TITLE$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "statusUnavailable": { "message": "Status unavailable" },
+  "captionsFound": { "message": "captions detected" },
+  "captionsNotFound": { "message": "no captions (turn on CC)" },
+  "recording": {
+    "message": "Recording / $COUNT$ committed / $STATE$",
+    "placeholders": { "count": { "content": "$1" }, "state": { "content": "$2" } }
+  },
+  "stoppedWithCount": {
+    "message": "Stopped / $COUNT$ committed",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "generating": { "message": "Generating minutes..." },
+  "startFailed": {
+    "message": "Failed to start: $ERROR$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "stopFailed": {
+    "message": "Failed to stop: $ERROR$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "noCaptionsCaptured": { "message": "No captions were captured. Make sure captions (CC) are turned on in Meet." },
+  "summarizeFailed": {
+    "message": "Summarization failed: $ERROR$\n\nCheck the Ollama endpoint/model in Settings (⚙️).\nE.g. is `ollama serve` running, did you `ollama pull` a model, and is OLLAMA_ORIGINS set?",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "doneWithCount": {
+    "message": "Done / $COUNT$ captions",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "downloadFailed": {
+    "message": "Download failed: $ERROR$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+
+  "optionsHeading": { "message": "AI Meeting Minutes — Settings" },
+  "labelEndpoint": { "message": "Ollama endpoint" },
+  "descEndpoint": { "message": "The URL where <code>ollama serve</code> is running. The default is usually fine." },
+  "btnCheck": { "message": "Test connection" },
+  "labelModel": { "message": "Model name" },
+  "descModel": { "message": "e.g. <code>llama3.1</code>, <code>qwen2.5:14b</code>, <code>gemma2:9b</code>. For Japanese, <code>qwen2.5</code> / <code>gemma2</code> / ELYZA models are stable." },
+  "labelTemperature": { "message": "Temperature" },
+  "descTemperature": { "message": "Lower is more deterministic (sticks to facts). ~0.2 recommended for minutes." },
+  "labelNumCtx": { "message": "Context length (num_ctx)" },
+  "descNumCtx": { "message": "Increase for long meetings (e.g. 16384, 32768), within the model's supported range." },
+  "labelSystemPrompt": { "message": "System prompt (blank = default)" },
+  "descSystemPrompt": { "message": "Override to customize the tone or focus of the minutes." },
+  "placeholderEndpoint": { "message": "http://localhost:11434" },
+  "placeholderModel": { "message": "llama3.1" },
+  "placeholderSystemPrompt": { "message": "You are an excellent meeting-minutes assistant..." },
+  "btnSave": { "message": "Save" },
+  "btnReset": { "message": "Reset to defaults" },
+  "checking": { "message": "Checking..." },
+  "checkFailed": {
+    "message": "✗ Connection failed: $ERROR$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "checkSuccess": {
+    "message": "✓ Connected ($ENDPOINT$)",
+    "placeholders": { "endpoint": { "content": "$1" } }
+  },
+  "availableModels": {
+    "message": "Available models: $LIST$",
+    "placeholders": { "list": { "content": "$1" } }
+  },
+  "noModels": { "message": "⚠️ No models found. e.g. ollama pull llama3.1" },
+  "saved": { "message": "✓ Saved" },
+  "confirmReset": { "message": "Reset to default values?" },
+
+  "speakerUnknown": { "message": "Unknown" },
+  "bgNoCaptions": { "message": "No captions captured. Turn on captions (CC) in Meet before starting." },
+  "ollamaForbiddenHint": { "message": " (Ollama refused the request from the extension. Set OLLAMA_ORIGINS to chrome-extension://* and restart ollama serve.)" }
+}

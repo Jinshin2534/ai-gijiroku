@@ -1,0 +1,96 @@
+{
+  "appName": { "message": "AI議事録 for Google Meet" },
+  "appDesc": { "message": "Google Meetの字幕をキャプチャしてローカルLLM(Ollama)で議事録を自動生成します。" },
+  "actionTitle": { "message": "AI議事録" },
+
+  "popupTitle": { "message": "AI議事録" },
+  "optionsButtonTitle": { "message": "設定" },
+  "statusDetecting": { "message": "Meetを検出中..." },
+  "statusIdle": { "message": "未開始" },
+  "btnStart": { "message": "録音開始" },
+  "btnStop": { "message": "終了 & 議事録生成" },
+  "hintCaptions": { "message": "💡 Meetの「字幕(CC)」をオンにしてから「録音開始」を押してください。" },
+  "resultHeading": { "message": "議事録" },
+  "btnCopy": { "message": "コピー" },
+  "btnCopied": { "message": "✓ コピー済" },
+  "btnDownload": { "message": ".md保存" },
+  "btnRaw": { "message": "生ログ" },
+  "btnRawTitle": { "message": "字幕の生ログ" },
+
+  "noMeetTab": { "message": "⚠️ Google Meetのタブが見つかりません" },
+  "meetDetected": {
+    "message": "✓ Meetを検出: $TITLE$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "statusUnavailable": { "message": "状態取得不可" },
+  "captionsFound": { "message": "字幕検出中" },
+  "captionsNotFound": { "message": "字幕未検出(CCをオン)" },
+  "recording": {
+    "message": "録音中 / 確定 $COUNT$ 件 / $STATE$",
+    "placeholders": { "count": { "content": "$1" }, "state": { "content": "$2" } }
+  },
+  "stoppedWithCount": {
+    "message": "停止中 / 確定 $COUNT$ 件",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "generating": { "message": "議事録を生成中..." },
+  "startFailed": {
+    "message": "開始に失敗: $ERROR$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "stopFailed": {
+    "message": "停止に失敗: $ERROR$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "noCaptionsCaptured": { "message": "字幕が1件もキャプチャされていません。Meet側で「字幕(CC)」がオンになっているか確認してください。" },
+  "summarizeFailed": {
+    "message": "要約に失敗: $ERROR$\n\n設定(⚙️)からOllamaのエンドポイント/モデルを確認してください。\n例) ollama serve を起動済みか、ollama pull でモデルを取得済みか、OLLAMA_ORIGINS を設定済みか。",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "doneWithCount": {
+    "message": "完了 / 字幕 $COUNT$ 件",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "downloadFailed": {
+    "message": "ダウンロード失敗: $ERROR$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+
+  "optionsHeading": { "message": "AI議事録 - 設定" },
+  "labelEndpoint": { "message": "Ollama エンドポイント" },
+  "descEndpoint": { "message": "<code>ollama serve</code> が起動しているURL。通常はデフォルトのままでOK。" },
+  "btnCheck": { "message": "接続確認" },
+  "labelModel": { "message": "モデル名" },
+  "descModel": { "message": "例: <code>llama3.1</code>, <code>qwen2.5:14b</code>, <code>gemma2:9b</code>, <code>elyza/Llama-3-ELYZA-JP-8B</code> など。日本語要約は <code>qwen2.5</code> / <code>gemma2</code> / ELYZA系が安定。" },
+  "labelTemperature": { "message": "Temperature" },
+  "descTemperature": { "message": "低いほど安定(事実厳守)。議事録は 0.2 前後を推奨。" },
+  "labelNumCtx": { "message": "コンテキスト長 (num_ctx)" },
+  "descNumCtx": { "message": "長時間会議では大きく(例: 16384, 32768)。モデルが対応する範囲で設定してください。" },
+  "labelSystemPrompt": { "message": "システムプロンプト (空欄でデフォルト)" },
+  "descSystemPrompt": { "message": "議事録のトーンや観点をカスタマイズしたい場合に上書き。" },
+  "placeholderEndpoint": { "message": "http://localhost:11434" },
+  "placeholderModel": { "message": "llama3.1" },
+  "placeholderSystemPrompt": { "message": "あなたは優秀な議事録作成アシスタントです..." },
+  "btnSave": { "message": "保存" },
+  "btnReset": { "message": "既定値に戻す" },
+  "checking": { "message": "確認中..." },
+  "checkFailed": {
+    "message": "✗ 接続失敗: $ERROR$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "checkSuccess": {
+    "message": "✓ 接続成功 ($ENDPOINT$)",
+    "placeholders": { "endpoint": { "content": "$1" } }
+  },
+  "availableModels": {
+    "message": "利用可能モデル: $LIST$",
+    "placeholders": { "list": { "content": "$1" } }
+  },
+  "noModels": { "message": "⚠️ モデルが1つも無い。例: ollama pull llama3.1" },
+  "saved": { "message": "✓ 保存しました" },
+  "confirmReset": { "message": "既定値に戻しますか?" },
+
+  "speakerUnknown": { "message": "不明" },
+  "bgNoCaptions": { "message": "字幕がキャプチャされていません。Meetで字幕(CC)をオンにしてから録音を開始してください。" },
+  "ollamaForbiddenHint": { "message": " (Ollamaが拡張機能からのアクセスを拒否しています。OLLAMA_ORIGINS に chrome-extension://* を設定して ollama serve を再起動してください)" }
+}

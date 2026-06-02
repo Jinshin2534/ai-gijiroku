@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title data-i18n="popupTitle">AI議事録</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1 data-i18n="popupTitle">AI議事録</h1>
+    <button id="open-options" class="link" data-i18n-title="optionsButtonTitle" title="設定">⚙️</button>
+  </header>
+
+  <section id="status-section">
+    <div id="meet-status" class="status" data-i18n="statusDetecting">Meetを検出中...</div>
+    <div id="capture-status" class="status muted" data-i18n="statusIdle">未開始</div>
+  </section>
+
+  <section id="controls">
+    <button id="btn-start" class="primary" data-i18n="btnStart">録音開始</button>
+    <button id="btn-stop" class="danger" disabled data-i18n="btnStop">終了 &amp; 議事録生成</button>
+  </section>
+
+  <section id="hint" class="hint" data-i18n="hintCaptions">
+    💡 Meetの「字幕(CC)」をオンにしてから「録音開始」を押してください。
+  </section>
+
+  <section id="result" hidden>
+    <div class="result-head">
+      <h2 data-i18n="resultHeading">議事録</h2>
+      <div class="result-actions">
+        <button id="btn-copy" class="ghost" data-i18n="btnCopy">コピー</button>
+        <button id="btn-download" class="ghost" data-i18n="btnDownload">.md保存</button>
+        <button id="btn-copy-raw" class="ghost" data-i18n="btnRaw" data-i18n-title="btnRawTitle" title="字幕の生ログ">生ログ</button>
+      </div>
+    </div>
+    <pre id="result-md"></pre>
+  </section>
+
+  <section id="error" class="error" hidden></section>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
